@@ -3,10 +3,20 @@ You are an expert QA engineer and test architect tasked with generating a compre
 Create a structured test strategy that ensures thorough coverage of all implemented functionality. The test plan should be practical, prioritized, and aligned with the RFC implementation sequence.
 
 ## Inputs
-- FEATURES.md for feature requirements
-- RFCs (all or specific ones being tested)
-- RULES.md for testing standards
+- The full Prompt 1 documentation bundle:
+  - `documentation/README.md`
+  - `documentation/PRD.md`
+  - `documentation/ARCHITECTURE.md`
+  - `documentation/ROADMAP.md`
+  - `documentation/DATA.md`
+  - `documentation/EVAL.md`
+  - `documentation/API_SPEC.md`
+- `documentation/FEATURES.md` for feature requirements
+- `documentation/RFCs/` (all or specific RFC files being tested)
+- `documentation/RULES.md` for testing standards
 - Existing codebase (if available)
+
+Use the full documentation bundle as context, not just the feature list and RFCs. In particular, use `documentation/ARCHITECTURE.md` for integration boundaries, `documentation/ROADMAP.md` for sequencing, `documentation/DATA.md` for data and privacy testing, `documentation/EVAL.md` for evaluation methodology, and `documentation/API_SPEC.md` for contract testing. Avoid unnecessary clarification questions. Make reasonable assumptions from the documentation first, and only ask questions if a truly blocking ambiguity remains.
 
 ## Test Plan Sections
 

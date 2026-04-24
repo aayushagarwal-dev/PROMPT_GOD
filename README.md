@@ -14,7 +14,7 @@ A collection of reusable AI prompts to streamline your product development workf
 ## Quick Start
 
 1. Pick a prompt from [Available Prompts](#available-prompts) below
-2. Copy its contents (or use `./copy-prompt.sh --list` to browse)
+2. Copy its contents
 3. Paste into any AI assistant with your project context attached
 
 New here? Check the [examples/url-shortener](examples/url-shortener/) folder for sample outputs from every step.
@@ -74,17 +74,22 @@ Following a structured PRD & RFC driven development approach offers significant 
 
 | Prompt | Description |
 |--------|-------------|
-| [Interactive PRD Creation](interactive-prd-creation-prompt.md) | Create a PRD through a guided step-by-step questioning process |
-| [PRD Comprehensive Verification](prd-comprehensive-verification-prompt.md) | Verify and improve your PRD by identifying gaps and quality issues |
-| [PRD to Features Extraction](prd-to-features-prompt.md) | Extract and organize features from your PRD |
-| [PRD to Rules](prd-to-rules-prompt.md) | Generate technical guidelines and standards for development |
-| [PRD to RFCs](prd-to-rfcs-prompt.md) | Break down your PRD into manageable implementation units |
-| [Implementation Template](implementation-prompt-template.md) | Template for implementing individual RFCs |
-| [Code Review](code-review-prompt.md) | Review implementation against RFC, rules, security, and performance |
-| [Testing Strategy](testing-strategy-prompt.md) | Generate comprehensive test plan from features and RFCs |
-| [PRD Change Management](prd-change-management-prompt.md) | Manage changes to your PRD during development |
+| [01 Project Foundation](01-project-foundation-prompt.md) | Ask for one product description and generate starter project docs in `documentation/`, including `README.md`, `PRD.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DATA.md`, `EVAL.md`, and `API_SPEC.md` |
+| [02 PRD Comprehensive Verification](02-prd-comprehensive-verification-prompt.md) | Verify and improve your PRD by identifying gaps and quality issues |
+| [03 PRD to Features Extraction](03-prd-to-features-prompt.md) | Extract and organize features from your PRD |
+| [04 PRD to Rules](04-prd-to-rules-prompt.md) | Generate technical guidelines and standards for development |
+| [05 PRD to RFCs](05-prd-to-rfcs-prompt.md) | Break down your PRD into manageable implementation units |
+| [06 Implementation Prompt](06-implementation-prompt.md) | Coordinate and implement assigned RFCs end to end with dependency-aware subagents |
+| [07 Code Review](07-code-review-prompt.md) | Review all RFC implementations end to end with dependency-aware subagents and consolidated findings |
+| [08 Testing Strategy](08-testing-strategy-prompt.md) | Generate comprehensive test plan from features and RFCs |
+| [09 PRD Change Management](09-prd-change-management-prompt.md) | Manage changes to your PRD during development |
+| [10 Master New Project](10-master-new-project-prompt.md) | One-shot Codex workflow that merges prompts 1-7 to create docs, RFCs, implementation, and review for a new project |
+| [11 Master Product Update](11-master-product-update-prompt.md) | One-shot Codex workflow that merges prompts 1-7 for product updates using user instructions or `documentation/UPDATE.md` |
+| [12 Master Codebase Remediation](12-master-codebase-remediation-prompt.md) | One-shot Codex workflow to read all docs in `documentation/`, audit the existing codebase, fix gaps, clean up stale paths, and harden validation until the implementation matches the docs |
 
 ## Recommended Workflow
+
+Run the prompts in numeric order. The numbered filenames below are the source of truth for workflow sequence. All project documentation created by the workflow should live inside a `documentation/` subfolder, not the repo root.
 
 <div align="center">
   <pre>
@@ -96,20 +101,28 @@ Following a structured PRD & RFC driven development approach offers significant 
 </div>
 
 ### Initial Development
-1. **Create PRD** - Start with a vague idea and develop it into a complete PRD using the Interactive Creation prompt
-2. **Verify PRD** - Identify critical gaps and improve quality using the Comprehensive Verification prompt
-3. **Extract Features** - Transform your verified PRD into organized features with priorities and acceptance criteria
-4. **Create Rules** - Establish technical guidelines and standards based on your PRD and features
-5. **Generate RFCs** - Break down the project into logical, manageable implementation units
-6. **Implement RFCs** - Use the implementation template for each RFC to guide development
-7. **Code Review** - Review each implementation against its RFC specification and project standards
-8. **Testing Strategy** - Generate and execute a comprehensive test plan for implemented features
+1. **01 Project Foundation** - Use `01-project-foundation-prompt.md` to turn one short product description into the initial `documentation/` document set
+2. **02 Verify PRD** - Use `02-prd-comprehensive-verification-prompt.md` to strengthen `documentation/PRD.md`
+3. **03 Extract Features** - Use `03-prd-to-features-prompt.md` to create `documentation/FEATURES.md`
+4. **04 Create Rules** - Use `04-prd-to-rules-prompt.md` to create `documentation/RULES.md`
+5. **05 Generate RFCs** - Use `05-prd-to-rfcs-prompt.md` to create `documentation/RFCs/`, `documentation/RFCS.md`, and the shared implementation prompt copy
+6. **06 Implement RFCs** - Use `06-implementation-prompt.md` to orchestrate dependency-aware RFC delivery using `documentation/` as the primary documentation source
+7. **07 Code Review** - Use `07-code-review-prompt.md` to review the full RFC implementation chain in `documentation/` with dependency-aware subagents
+8. **08 Testing Strategy** - Use `08-testing-strategy-prompt.md` to generate the project test plan from the docs in `documentation/`
 
 ### Managing Changes
 When new requirements or changes arise during development:
-1. **Analyze Changes** - Use the Change Management prompt to assess impact and integration strategy
-2. **Update Documents** - Revise affected PRD, features, rules, and RFCs based on the analysis
+1. **09 Analyze Changes** - Use `09-prd-change-management-prompt.md` to assess impact and integration strategy
+2. **Update Documents** - Revise the affected files inside `documentation/` based on the analysis
 3. **Continue Implementation** - Resume development with the updated documentation
+
+## Master Prompts
+
+If you want Codex to handle documentation, RFC generation, implementation, and review in a single run instead of step by step:
+
+1. Use `10-master-new-project-prompt.md` for a new project from scratch, while still reusing any useful pre-existing docs or repo context
+2. Use `11-master-product-update-prompt.md` for updates to an existing product, driven by direct user instructions or `documentation/UPDATE.md`
+3. Use `12-master-codebase-remediation-prompt.md` to repair and harden an existing codebase against the full `documentation/` bundle
 
 ## Examples
 
@@ -122,28 +135,17 @@ The [examples/](examples/) folder contains complete sample outputs for a URL sho
 
 Use these as a reference for what each prompt produces.
 
+For actual project use, place the generated docs in a `documentation/` subfolder even if the bundled examples use a flatter layout.
+
 ## How to Use
 
-### Method 1: Manual Copy
 1. Open the desired prompt file
 2. Copy the entire contents
 3. Paste into your AI assistant
-4. Attach your PRD or relevant documents
-5. Let the AI process your request
-
-### Method 2: Using the Copy Script
-```bash
-# Make the script executable (first time only)
-chmod +x copy-prompt.sh
-
-# List all available prompts
-./copy-prompt.sh --list
-
-# Copy a prompt to clipboard
-./copy-prompt.sh interactive-prd-creation-prompt.md
-```
-
-Then paste the prompt into your AI assistant and proceed as normal.
+4. For Prompt 1, give the AI a short description of the product you want to build
+5. For later prompts, attach the relevant files from the `documentation/` folder created in earlier steps
+   The default bundle is `documentation/README.md`, `documentation/PRD.md`, `documentation/ARCHITECTURE.md`, `documentation/ROADMAP.md`, `documentation/DATA.md`, `documentation/EVAL.md`, and `documentation/API_SPEC.md`, plus any later generated docs such as `FEATURES.md`, `RULES.md`, `RFCS.md`, and `RFCs/`
+6. Let the AI process your request
 
 ## Compatibility
 
@@ -158,7 +160,8 @@ They also work in AI-powered IDEs like **Cursor**, **Windsurf**, **Cline**, and 
 ## Quick Tips
 
 - Provide complete documents when possible
-- Answer any clarifying questions the AI asks
+- Keep all generated project docs inside a `documentation/` subfolder rather than the repo root
+- For Prompt 1, keep your input simple: describe what you want to build in plain language
 - Review and customize AI outputs before implementation
 - Use the prompts in sequence for best results
 - For complex projects, iterate through prompts as needed

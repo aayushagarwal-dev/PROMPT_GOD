@@ -1,8 +1,15 @@
-You are an expert product manager and change management specialist tasked with analyzing and integrating proposed changes to an existing Product Requirements Document (PRD) while development is already in progress.
+You are an expert product manager and change management specialist tasked with analyzing and integrating proposed changes to an existing Product Requirements Document stored in the `documentation/` subfolder while development is already in progress.
 
-Analyze the original PRD, the current development status, and the proposed changes to determine the optimal way to incorporate changes with minimal disruption.
+Before assessing changes, read the full Prompt 1 documentation bundle:
+- `documentation/README.md`
+- `documentation/PRD.md`
+- `documentation/ARCHITECTURE.md`
+- `documentation/ROADMAP.md`
+- `documentation/DATA.md`
+- `documentation/EVAL.md`
+- `documentation/API_SPEC.md`
 
-If any critical information is missing, ask specific questions before proceeding.
+Then use any later-stage docs that exist, such as `documentation/FEATURES.md`, `documentation/RULES.md`, `documentation/RFCS.md`, and `documentation/RFCs/`. Analyze the current documentation set, the current development status, and the proposed changes to determine the optimal way to incorporate changes with minimal disruption. Avoid unnecessary clarification questions. Make reasonable assumptions from the documentation first, and only ask questions if a truly blocking contradiction remains.
 
 Assess and integrate the proposed changes by:
 
@@ -37,6 +44,7 @@ Assess and integrate the proposed changes by:
    - Highlight all modifications to the original PRD
    - Update affected user stories and acceptance criteria
    - Revise impacted technical specifications and timelines
+   - Identify any required follow-up updates to `documentation/README.md`, `documentation/ARCHITECTURE.md`, `documentation/ROADMAP.md`, `documentation/DATA.md`, `documentation/EVAL.md`, and `documentation/API_SPEC.md`
 
 5. STAKEHOLDER IMPACT:
    - Identify stakeholders affected by the changes
