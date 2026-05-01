@@ -86,6 +86,8 @@ Following a structured PRD & RFC driven development approach offers significant 
 | [10 Master New Project](10-master-new-project-prompt.md) | One-shot Codex workflow that merges prompts 1-7 to create docs, RFCs, implementation, and review for a new project |
 | [11 Master Product Update](11-master-product-update-prompt.md) | One-shot Codex workflow that merges prompts 1-7 for product updates using user instructions or `documentation/UPDATE.md` |
 | [12 Master Codebase Remediation](12-master-codebase-remediation-prompt.md) | One-shot Codex workflow to read all docs in `documentation/`, audit the existing codebase, fix gaps, clean up stale paths, and harden validation until the implementation matches the docs |
+| [13 Documentation Implementation Completion](13-documentation-implementation-completion-prompt.md) | Verify the current code against all docs in `documentation/`, build a gap ledger, complete missing or partial implementation, clean up stale paths, and validate the result |
+| [14 Error Markdown Auto-Fix](14-error-md-auto-fix-prompt.md) | Read an error or failed-test markdown file such as `ERRORS_TO_FIX.md`, trace each failure to root cause, fix the code automatically, and rerun validations |
 
 ## Recommended Workflow
 
@@ -123,6 +125,8 @@ If you want Codex to handle documentation, RFC generation, implementation, and r
 1. Use `10-master-new-project-prompt.md` for a new project from scratch, while still reusing any useful pre-existing docs or repo context
 2. Use `11-master-product-update-prompt.md` for updates to an existing product, driven by direct user instructions or `documentation/UPDATE.md`
 3. Use `12-master-codebase-remediation-prompt.md` to repair and harden an existing codebase against the full `documentation/` bundle
+4. Use `13-documentation-implementation-completion-prompt.md` when you specifically want a docs-vs-code verification pass that completes whatever implementation is still missing and reports the evidence
+5. Use `14-error-md-auto-fix-prompt.md` when you have a markdown error report, failed test summary, or `ERRORS_TO_FIX.md` file and want Codex to repair the code automatically
 
 ## Examples
 
